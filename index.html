@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Nippy — Redlines v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #3880f5;
+  --ink: #1b1b1d;
+  --muted: #74747a;
+  --border: #e8e8ea;
+  --bg: #f5f5f5;
+  --white: #fff;
+  --red: #dc2626;
+  --green: #16a34a;
+  --ff: 'Figtree', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff); background: var(--bg); color: var(--ink); font-size: 14px; }
+
+/* PAGE */
+.page { max-width: 1060px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* HEADER */
+.hdr { margin-bottom: 36px; }
+.hdr-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.hdr-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--blue); opacity: .4; }
+.hdr-title { font-size: 28px; font-weight: 300; letter-spacing: -.02em; color: var(--ink); margin-bottom: 6px; }
+.hdr-title strong { font-weight: 700; }
+.hdr-desc { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 560px; margin-bottom: 16px; }
+.hdr-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.pr { background: #fee2e2; color: #991b1b; }
+.pb { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.pg { background: #dcfce7; color: #166534; }
+.pp { background: #f3e8ff; color: #7e22ce; }
+
+/* LEYENDA TOKENS */
+.legend { background: var(--ink); border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+.legend-label { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 8px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+.lt-nippy { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.lt-partner { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.legend-sep { width: 1px; height: 32px; background: rgba(255,255,255,.1); }
+.legend-desc { font-size: 11px; color: rgba(255,255,255,.45); line-height: 1.5; max-width: 280px; }
+
+/* SECTION */
+.section-title { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; margin: 36px 0 14px; }
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* CARD */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+.card-head { padding: 12px 16px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-num { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--blue); background: #dbeafe; padding: 2px 8px; border-radius: 4px; border: 1px solid #bfdbfe; flex-shrink: 0; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; }
+.badges { display: flex; gap: 5px; align-items: center; }
+.badge { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.b-crit { background: #fee2e2; color: #991b1b; }
+.b-high { background: #ffedd5; color: #9a3412; }
+.b-med  { background: #fef9c3; color: #854d0e; }
+.b-low  { background: #dcfce7; color: #166534; }
+.b-copy { background: #f3e8ff; color: #7e22ce; }
+.lt-n   { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.lt-p   { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; }
+
+/* ANTES / DESPUÉS */
+.ba { display: grid; grid-template-columns: 1fr 1fr; }
+.ba-side { padding: 18px 16px; }
+.ba-left { border-right: 1px solid var(--border); }
+.ba-label { font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.lbl-b { color: var(--red); }
+.lbl-a { color: var(--green); }
+
+/* SPEC ROW */
+.specs { margin-top: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.spec-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); font-size: 11px; }
+.spec-row:last-child { border-bottom: none; }
+.sp-prop { padding: 7px 11px; font-weight: 600; color: var(--muted); border-right: 1px solid var(--border); flex-shrink: 0; min-width: 120px; display: flex; align-items: center; background: var(--bg); }
+.sp-was { padding: 7px 11px; font-family: var(--mono); font-size: 10px; color: var(--red); text-decoration: line-through; flex: 1; border-right: 1px solid var(--border); display: flex; align-items: center; }
+.sp-now { padding: 7px 11px; font-family: var(--mono); font-size: 10px; color: var(--green); font-weight: 600; flex: 1; display: flex; align-items: center; }
+.sp-src { padding: 6px 9px; border-left: 1px solid var(--border); display: flex; align-items: center; flex-shrink: 0; }
+
+/* CODE */
+.code { background: #0f172a; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+.code-top { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.code-lang { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #60a5fa; }
+.cpbtn { font-size: 10px; color: rgba(255,255,255,.4); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); padding: 3px 8px; border-radius: 4px; cursor: pointer; font-family: var(--ff); }
+.cpbtn:hover { color: white; }
+.cpbtn.ok { color: #4ade80; border-color: rgba(74,222,128,.3); }
+.code-body { padding: 11px 13px; font-family: var(--mono); font-size: 11px; color: #e2e8f0; line-height: 1.75; white-space: pre; overflow-x: auto; }
+.k { color: #93c5fd; } .v { color: #86efac; } .c { color: #475569; } .d { color: #f87171; text-decoration: line-through; } .p { color: #fde68a; }
+
+/* MOCKUP UTILS */
+.m-ff { font-family: 'Figtree', sans-serif; }
+.ann { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap; margin-top: 6px; }
+.ann-r { background: var(--red); color: white; }
+.ann-g { background: var(--green); color: white; }
+.ann-b { background: #0f766e; color: white; }
+
+/* COPY TABLE */
+.copy-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.copy-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.copy-table tr:last-child td { border-bottom: none; }
+.copy-table td:first-child { font-weight: 500; color: var(--muted); width: 120px; }
+.cross { font-family: var(--mono); font-size: 11px; color: var(--red); text-decoration: line-through; }
+.check { font-family: var(--mono); font-size: 11px; color: var(--green); font-weight: 600; }
+
+/* CHECKLIST */
+.chk { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 12px; }
+.chk th { background: var(--bg); padding: 8px 12px; text-align: left; font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+.chk td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.chk tr:last-child td { border-bottom: none; }
+.chk tr:hover td { background: var(--bg); }
+.tid { font-family: var(--mono); font-size: 10px; color: var(--blue); font-weight: 700; }
+.twas { font-family: var(--mono); font-size: 10px; color: var(--red); }
+.tnow { font-family: var(--mono); font-size: 10px; color: var(--green); font-weight: 600; }
+input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--blue); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-eyebrow">Club Nippy · Redlines para tech</div>
+  <h1 class="hdr-title"><strong>Correcciones de diseño</strong> — club.nippy.la</h1>
+  <p class="hdr-desc">Cambios agrupados por pantalla. Cada sección muestra primero el rediseño de la pantalla completa, seguido de los cambios técnicos individuales con el código exacto a implementar.</p>
+  <div class="hdr-pills">
+    <span class="pill pr">5 críticos</span>
+    <span class="pill pb">11 medios</span>
+    <span class="pill pp">4 de copy</span>
+    <span class="pill pg">2 de sistema</span>
+  </div>
+</div>
+
+<!-- LEYENDA -->
+<div class="legend">
+  <div>
+    <div class="legend-label">Token origen</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="legend-item"><span class="lt-nippy">Nippy</span><span style="font-size:11px;color:rgba(255,255,255,.5)">Fondo, texto, bordes neutros</span></div>
+      <div class="legend-item"><span class="lt-partner">partner</span><span style="font-size:11px;color:rgba(255,255,255,.5)">Botones, íconos, acentos</span></div>
+    </div>
+  </div>
+  <div class="legend-sep"></div>
+  <div class="legend-desc">Los colores de UI vienen del partner activo via <span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.6)">--wl-color-primary</span>. Nippy define estructura: fondos, bordes, tipografía.</div>
+</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div class="section-title">01 · Login — Pantalla completa</div>
+
+<!-- PANTALLA COMPLETA ANTES / DESPUÉS -->
+<div class="card" style="margin-bottom:28px">
+  <div class="card-head">
+    <div class="card-title">Pantalla de login — rediseño completo</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span style="font-size:10px;color:var(--muted)">Simplificación estructural · sin scroll</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr">
+
+    <!-- ANTES -->
+    <div style="padding:20px 18px;border-right:1px solid var(--border)">
+      <div class="ba-label lbl-b" style="margin-bottom:14px"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — redundante, con scroll</div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px">
+        <div style="width:240px;border-radius:32px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.16),0 0 0 7px #1e293b,0 0 0 9px #334155">
+          <div style="background:#0f172a;height:28px;display:flex;align-items:center;justify-content:center"><div style="width:60px;height:16px;background:black;border-radius:10px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 10%,rgba(254,1,3,.1) 0%,transparent 35%),radial-gradient(circle at 80% 5%,rgba(0,134,245,.1) 0%,transparent 30%),#f5f5f5;padding:16px 14px">
+
+            <!-- logo + nombre + desc (3 veces el nombre) -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:10px">
+              <div style="width:42px;height:42px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)">
+                <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:#fe0103">TE</span>
+              </div>
+              <!-- ×1 -->
+              <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:700;color:#1b1b1d;position:relative">
+                TotalEnergies
+                <span style="position:absolute;top:-7px;right:-20px;background:#dc2626;color:white;font-size:7px;font-weight:700;padding:1px 4px;border-radius:3px">×1</span>
+              </div>
+              <!-- ×2 -->
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;color:#74747a;text-align:center;line-height:1.35;position:relative">
+                Verifica tu identidad para acceder a los beneficios de <span style="font-weight:700;position:relative">TotalEnergies<span style="position:absolute;top:-7px;right:-20px;background:#dc2626;color:white;font-size:7px;font-weight:700;padding:1px 4px;border-radius:3px">×2</span></span>.
+              </div>
+            </div>
+
+            <!-- step dots -->
+            <div style="display:flex;gap:4px;justify-content:center;margin-bottom:9px">
+              <div style="width:14px;height:5px;border-radius:999px;background:#fe0103"></div>
+              <div style="width:5px;height:5px;border-radius:50%;background:rgba(122,140,165,.3)"></div>
+            </div>
+
+            <!-- kicker -->
+            <div style="font-family:'Figtree',sans-serif;font-size:8px;font-weight:800;color:#fe0103;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:3px">01 / LOGIN</div>
+
+            <!-- título ×3 -->
+            <div style="font-family:'Figtree',sans-serif;font-size:19px;font-weight:600;color:#1b1b1d;line-height:1.1;margin-bottom:9px;position:relative">
+              Accede a <em style="color:#fe0103;font-style:italic">TotalEnergies<span style="position:absolute;top:-7px;right:0;background:#dc2626;color:white;font-size:7px;font-weight:700;padding:1px 4px;border-radius:3px">×3</span></em>
+            </div>
+
+            <!-- trust chips -->
+            <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:9px;position:relative">
+              <span style="position:absolute;top:-9px;right:0;background:#dc2626;color:white;font-size:7px;font-weight:700;padding:1px 5px;border-radius:3px">¿para qué?</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:7.5px;font-weight:600;color:#344860;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 6px;border:1px solid rgba(26,61,107,.1)">Verificacion segura</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:7.5px;font-weight:600;color:#344860;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 6px;border:1px solid rgba(26,61,107,.1)">WhatsApp</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:7.5px;font-weight:600;color:#344860;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 6px;border:1px solid rgba(26,61,107,.1)">Acceso rapido</span>
+            </div>
+
+            <!-- campos -->
+            <div style="border:1px solid rgb(254,1,3);border-radius:14px;padding:8px 9px;margin-bottom:5px">
+              <div style="font-family:'Figtree',sans-serif;font-size:7px;font-weight:800;color:rgb(213,24,4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px">PAIS</div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Figtree',sans-serif;font-size:10px;color:#1b1b1d">DO República Dominicana (+1)</span>
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#74747a" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div style="border:1px solid rgb(254,1,3);border-radius:14px;padding:8px 9px;margin-bottom:6px">
+              <div style="font-family:'Figtree',sans-serif;font-size:7px;font-weight:800;color:rgb(213,24,4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px">WHATSAPP</div>
+              <div style="display:flex;gap:5px;align-items:center">
+                <div style="background:#f5f5f5;border-radius:5px;padding:2px 5px;font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;color:#344860">+1</div>
+                <span style="font-family:'Figtree',sans-serif;font-size:10px;color:#a4b2c7">8095551234</span>
+              </div>
+            </div>
+
+            <div style="font-family:'Figtree',sans-serif;font-size:8px;color:#74747a;margin-bottom:7px">Te enviaremos un codigo por WhatsApp al <strong>+1</strong>.</div>
+
+            <button style="width:100%;background:linear-gradient(135deg,#fe0103,#0086f5);color:white;border:none;border-radius:16px;padding:10px;font-family:'Figtree',sans-serif;font-size:11px;font-weight:800;margin-bottom:7px">Continuar por WhatsApp</button>
+            <div style="text-align:center;font-family:'Figtree',sans-serif">
+              <span style="font-size:6.5px;font-weight:700;color:rgb(182,49,61);text-transform:uppercase;letter-spacing:.08em">POWERED BY </span>
+              <span style="font-size:10px;font-weight:800;color:rgb(182,49,61);font-style:italic">Nippy</span>
+            </div>
+          </div>
+          <div style="height:3px;background:#e2e8f0;width:70px;margin:6px auto 7px;border-radius:2px"></div>
+        </div>
+      </div>
+      <!-- Problemas -->
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="background:#fee2e2;border-radius:7px;padding:7px 10px;font-size:11px;color:#991b1b;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">×3</span><span>"TotalEnergies" aparece tres veces en la misma pantalla.</span>
+        </div>
+        <div style="background:#fee2e2;border-radius:7px;padding:7px 10px;font-size:11px;color:#991b1b;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✕</span><span>Los trust chips (Verificacion segura, WhatsApp, Acceso rapido) no aportan valor.</span>
+        </div>
+        <div style="background:#fee2e2;border-radius:7px;padding:7px 10px;font-size:11px;color:#991b1b;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✕</span><span>Kicker "01 / LOGIN" y step dots visibles — el usuario no necesita ver la arquitectura de pasos.</span>
+        </div>
+        <div style="background:#fee2e2;border-radius:7px;padding:7px 10px;font-size:11px;color:#991b1b;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">↕</span><span>Necesita scroll para ver el botón.</span>
+        </div>
+        <div style="background:#fee2e2;border-radius:7px;padding:7px 10px;font-size:11px;color:#991b1b;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✕</span><span>Botón con gradiente, campos con borde rojo, fw:800 — fuera del sistema.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESPUÉS -->
+    <div style="padding:20px 18px;background:#f9fffe">
+      <div class="ba-label lbl-a" style="margin-bottom:14px"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Propuesta — limpia, sin scroll</div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px">
+        <div style="width:240px;border-radius:32px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.16),0 0 0 7px #1e293b,0 0 0 9px #334155">
+          <div style="background:#0f172a;height:28px;display:flex;align-items:center;justify-content:center"><div style="width:60px;height:16px;background:black;border-radius:10px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 0%,rgba(254,1,3,.1) 0%,transparent 40%),#f5f5f5;padding:18px 14px;display:flex;flex-direction:column;min-height:480px">
+
+            <!-- Logo solo — sin nombre debajo -->
+            <div style="display:flex;justify-content:center;margin-bottom:18px">
+              <div style="width:48px;height:48px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:5px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+                <div style="width:100%;height:100%;border-radius:50%;background:#fe0103;display:flex;align-items:center;justify-content:center">
+                  <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:white">TE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Título — partner nombrado una sola vez -->
+            <div style="margin-bottom:20px">
+              <div style="font-family:'Figtree',sans-serif;font-size:24px;font-weight:600;color:#1b1b1d;line-height:1.1;letter-spacing:-.02em;margin-bottom:5px">
+                Accedé a<br><em style="font-style:italic;color:#fe0103">TotalEnergies</em>
+              </div>
+              <div style="font-family:'Figtree',sans-serif;font-size:10px;color:#74747a;line-height:1.45">Ingresá tu número de WhatsApp para continuar.</div>
+            </div>
+
+            <!-- Campo país -->
+            <div style="border:1px solid #e8e8ea;border-radius:11px;padding:9px 11px;margin-bottom:7px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+              <div style="font-family:'Figtree',sans-serif;font-size:7.5px;font-weight:700;color:#fe0103;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px">País</div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:500;color:#1b1b1d">República Dominicana (+1)</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#74747a" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <!-- Campo teléfono -->
+            <div style="border:1px solid #e8e8ea;border-radius:11px;padding:9px 11px;margin-bottom:14px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+              <div style="font-family:'Figtree',sans-serif;font-size:7.5px;font-weight:700;color:#fe0103;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px">WhatsApp</div>
+              <div style="display:flex;gap:7px;align-items:center">
+                <div style="background:#f5f5f5;border-radius:6px;padding:3px 7px;font-family:'Figtree',sans-serif;font-size:10px;font-weight:600;color:#1b1b1d">+1</div>
+                <span style="font-family:'Figtree',sans-serif;font-size:11px;color:#a4b2c7">8095551234</span>
+              </div>
+            </div>
+
+            <!-- Botón -->
+            <button style="width:100%;background:#fe0103;color:white;border:none;border-radius:11px;padding:12px;font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;margin-bottom:auto">Continuar por WhatsApp</button>
+
+            <!-- Powered by — fondo -->
+            <div style="text-align:center;margin-top:14px;font-family:'Figtree',sans-serif">
+              <span style="font-size:7px;font-weight:600;color:#74747a;text-transform:uppercase;letter-spacing:.1em">POWERED BY </span>
+              <span style="font-size:11px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span>
+            </div>
+          </div>
+          <div style="height:3px;background:#e2e8f0;width:70px;margin:6px auto 7px;border-radius:2px"></div>
+        </div>
+      </div>
+      <!-- Logros -->
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="background:#dcfce7;border-radius:7px;padding:7px 10px;font-size:11px;color:#166534;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">×1</span><span>El nombre del partner aparece una sola vez — en el H1.</span>
+        </div>
+        <div style="background:#dcfce7;border-radius:7px;padding:7px 10px;font-size:11px;color:#166534;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✓</span><span>Sin trust chips. Una línea de subtítulo explica qué hacer.</span>
+        </div>
+        <div style="background:#dcfce7;border-radius:7px;padding:7px 10px;font-size:11px;color:#166534;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✓</span><span>Sin kicker, sin step dots, sin nombre bajo el logo.</span>
+        </div>
+        <div style="background:#dcfce7;border-radius:7px;padding:7px 10px;font-size:11px;color:#166534;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">↕</span><span>Todo entra sin scroll en cualquier tamaño de teléfono.</span>
+        </div>
+        <div style="background:#dcfce7;border-radius:7px;padding:7px 10px;font-size:11px;color:#166534;display:flex;gap:7px">
+          <span style="font-weight:700;flex-shrink:0">✓</span><span>Botón plano, bordes neutros, tipografía del sistema.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview multipartner -->
+  <div style="padding:18px 18px;border-top:1px solid var(--border)">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Cómo se ve con distintos partners</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+
+      <!-- TD BANK -->
+      <div style="text-align:center">
+        <div style="width:150px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.13),0 0 0 5px #1e293b;margin:0 auto">
+          <div style="background:#0f172a;height:20px;display:flex;align-items:center;justify-content:center"><div style="width:42px;height:11px;background:black;border-radius:7px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 0%,rgba(46,125,50,.14) 0%,transparent 40%),#f5f5f5;padding:12px 10px">
+            <div style="display:flex;justify-content:center;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:4px"><div style="width:100%;height:100%;border-radius:50%;background:#2e7d32;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1" fill="white"/><rect x="13" y="3" width="8" height="8" rx="1" fill="white" opacity=".7"/><rect x="3" y="13" width="8" height="8" rx="1" fill="white" opacity=".7"/></svg></div></div></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:#1b1b1d;line-height:1.1;margin-bottom:2px">Accedé a<br><em style="color:#2e7d32;font-style:italic">TD Bank</em></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:7.5px;color:#74747a;margin-bottom:8px">Ingresá tu número de WhatsApp.</div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:4px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#2e7d32;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">País</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#1b1b1d">Rep. Dominicana (+1)</div></div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:7px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#2e7d32;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">WhatsApp</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#a4b2c7">809 555 1234</div></div>
+            <button style="width:100%;background:#2e7d32;color:white;border:none;border-radius:7px;padding:8px;font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;margin-bottom:6px">Continuar por WhatsApp</button>
+            <div style="text-align:center;font-family:'Figtree',sans-serif"><span style="font-size:5.5px;color:#74747a;text-transform:uppercase;letter-spacing:.08em">POWERED BY </span><span style="font-size:8px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span></div>
+          </div>
+          <div style="height:2px;background:#e2e8f0;width:50px;margin:4px auto 5px;border-radius:2px"></div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);margin-top:7px;font-weight:600">TD Bank<br><span style="font-family:var(--mono);font-size:8px;color:#2e7d32">#2e7d32</span></div>
+      </div>
+
+      <!-- RAPPI -->
+      <div style="text-align:center">
+        <div style="width:150px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.13),0 0 0 5px #1e293b;margin:0 auto">
+          <div style="background:#0f172a;height:20px;display:flex;align-items:center;justify-content:center"><div style="width:42px;height:11px;background:black;border-radius:7px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 0%,rgba(255,68,31,.12) 0%,transparent 40%),#f5f5f5;padding:12px 10px">
+            <div style="display:flex;justify-content:center;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:4px"><div style="width:100%;height:100%;border-radius:50%;background:#ff441f;display:flex;align-items:center;justify-content:center"><span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:10px;color:white">R</span></div></div></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:#1b1b1d;line-height:1.1;margin-bottom:2px">Accedé a<br><em style="color:#ff441f;font-style:italic">Rappi</em></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:7.5px;color:#74747a;margin-bottom:8px">Ingresá tu número de WhatsApp.</div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:4px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#ff441f;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">País</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#1b1b1d">Argentina (+54)</div></div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:7px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#ff441f;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">WhatsApp</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#a4b2c7">11 5555 1234</div></div>
+            <button style="width:100%;background:#ff441f;color:white;border:none;border-radius:7px;padding:8px;font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;margin-bottom:6px">Continuar por WhatsApp</button>
+            <div style="text-align:center;font-family:'Figtree',sans-serif"><span style="font-size:5.5px;color:#74747a;text-transform:uppercase;letter-spacing:.08em">POWERED BY </span><span style="font-size:8px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span></div>
+          </div>
+          <div style="height:2px;background:#e2e8f0;width:50px;margin:4px auto 5px;border-radius:2px"></div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);margin-top:7px;font-weight:600">Rappi<br><span style="font-family:var(--mono);font-size:8px;color:#ff441f">#ff441f</span></div>
+      </div>
+
+      <!-- TOTALENERGIES -->
+      <div style="text-align:center">
+        <div style="width:150px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.13),0 0 0 5px #1e293b;margin:0 auto">
+          <div style="background:#0f172a;height:20px;display:flex;align-items:center;justify-content:center"><div style="width:42px;height:11px;background:black;border-radius:7px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 0%,rgba(254,1,3,.1) 0%,transparent 40%),#f5f5f5;padding:12px 10px">
+            <div style="display:flex;justify-content:center;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:4px"><div style="width:100%;height:100%;border-radius:50%;background:#fe0103;display:flex;align-items:center;justify-content:center"><span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:8px;color:white">TE</span></div></div></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:#1b1b1d;line-height:1.1;margin-bottom:2px">Accedé a<br><em style="color:#fe0103;font-style:italic">TotalEnergies</em></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:7.5px;color:#74747a;margin-bottom:8px">Ingresá tu número de WhatsApp.</div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:4px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#fe0103;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">País</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#1b1b1d">Rep. Dominicana (+1)</div></div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:7px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#fe0103;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">WhatsApp</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#a4b2c7">809 555 1234</div></div>
+            <button style="width:100%;background:#fe0103;color:white;border:none;border-radius:7px;padding:8px;font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;margin-bottom:6px">Continuar por WhatsApp</button>
+            <div style="text-align:center;font-family:'Figtree',sans-serif"><span style="font-size:5.5px;color:#74747a;text-transform:uppercase;letter-spacing:.08em">POWERED BY </span><span style="font-size:8px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span></div>
+          </div>
+          <div style="height:2px;background:#e2e8f0;width:50px;margin:4px auto 5px;border-radius:2px"></div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);margin-top:7px;font-weight:600">TotalEnergies<br><span style="font-family:var(--mono);font-size:8px;color:#fe0103">#fe0103</span></div>
+      </div>
+
+      <!-- NIPPY MX -->
+      <div style="text-align:center">
+        <div style="width:150px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.13),0 0 0 5px #1e293b;margin:0 auto">
+          <div style="background:#0f172a;height:20px;display:flex;align-items:center;justify-content:center"><div style="width:42px;height:11px;background:black;border-radius:7px"></div></div>
+          <div style="background:radial-gradient(circle at 20% 0%,rgba(18,77,167,.12) 0%,transparent 40%),#f5f5f5;padding:12px 10px">
+            <div style="display:flex;justify-content:center;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:4px"><div style="width:100%;height:100%;border-radius:50%;background:#124da7;display:flex;align-items:center;justify-content:center"><span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:8px;color:white">NM</span></div></div></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:#1b1b1d;line-height:1.1;margin-bottom:2px">Accedé a<br><em style="color:#124da7;font-style:italic">Nippy MX</em></div>
+            <div style="font-family:'Figtree',sans-serif;font-size:7.5px;color:#74747a;margin-bottom:8px">Ingresá tu número de WhatsApp.</div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:4px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#124da7;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">País</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#1b1b1d">México (+52)</div></div>
+            <div style="border:1px solid #e8e8ea;border-radius:7px;padding:6px 8px;margin-bottom:7px;background:white"><div style="font-family:'Figtree',sans-serif;font-size:6px;font-weight:700;color:#124da7;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px">WhatsApp</div><div style="font-family:'Figtree',sans-serif;font-size:9px;color:#a4b2c7">55 5555 1234</div></div>
+            <button style="width:100%;background:#124da7;color:white;border:none;border-radius:7px;padding:8px;font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;margin-bottom:6px">Continuar por WhatsApp</button>
+            <div style="text-align:center;font-family:'Figtree',sans-serif"><span style="font-size:5.5px;color:#74747a;text-transform:uppercase;letter-spacing:.08em">POWERED BY </span><span style="font-size:8px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span></div>
+          </div>
+          <div style="height:2px;background:#e2e8f0;width:50px;margin:4px auto 5px;border-radius:2px"></div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);margin-top:7px;font-weight:600">Nippy MX<br><span style="font-family:var(--mono);font-size:8px;color:#124da7">#124da7</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Elementos eliminados -->
+  <div style="padding:14px 18px;border-top:1px solid var(--border);background:var(--bg)">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Elementos eliminados de la pantalla</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span style="font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;background:#fee2e2;color:#991b1b;text-decoration:line-through">.auth-brand-label</span>
+      <span style="font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;background:#fee2e2;color:#991b1b;text-decoration:line-through">.auth-brand-description</span>
+      <span style="font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;background:#fee2e2;color:#991b1b;text-decoration:line-through">.auth-step-dots</span>
+      <span style="font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;background:#fee2e2;color:#991b1b;text-decoration:line-through">.auth-kicker</span>
+      <span style="font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;background:#fee2e2;color:#991b1b;text-decoration:line-through">.auth-trust-strip</span>
+    </div>
+  </div>
+</div>
+
+<!-- Cambios técnicos individuales del login -->
+<div class="section-title">01 · Login — Cambios técnicos</div>
+
+<!-- C01 BOTÓN GRADIENTE -->
+<div class="card" id="c01">
+  <div class="card-head">
+    <div class="card-title">Botón CTA: gradiente de dos partners → color sólido del partner</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="badge lt-p">partner</span><span class="card-num">C01</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <button style="width:100%;background:linear-gradient(135deg,#fe0103,#0086f5);color:white;border:none;border-radius:20px;padding:13px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:800">Continuar por WhatsApp</button>
+      <div class="ann ann-r">gradient · radius:20px · fw:800</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <button style="width:100%;background:#fe0103;color:white;border:none;border-radius:12px;padding:13px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600">Continuar por WhatsApp</button>
+      <div class="ann ann-g">var(--wl-color-primary) · radius:12px · fw:600</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">background</span><span class="sp-was">linear-gradient(135deg, #fe0103, #0086f5)</span><span class="sp-now">var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+      <div class="spec-row"><span class="sp-prop">border-radius</span><span class="sp-was">20px</span><span class="sp-now">12px</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">font-weight</span><span class="sp-was">800</span><span class="sp-now">600</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+    </div>
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.btn-primary</span> {
+  <span class="d">background: linear-gradient(135deg, #fe0103, #0086f5);</span>
+  <span class="k">background</span>: <span class="v">var(--wl-color-primary)</span>;
+  <span class="d">border-radius: 20px;</span>  <span class="k">border-radius</span>: <span class="v">12px</span>;
+  <span class="d">font-weight: 800;</span>    <span class="k">font-weight</span>: <span class="v">600</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- C02 H1 EM -->
+<div class="card" id="c02">
+  <div class="card-head">
+    <div class="card-title">H1 &lt;em&gt; del partner: color hardcoded → token del partner</div>
+    <div class="badges"><span class="badge b-high">Alto</span><span class="badge lt-p">partner</span><span class="card-num">C02</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:600;color:#1b1b1d;line-height:1.1">Accede a<br><em style="color:rgb(254,1,3);font-style:italic">TotalEnergies</em></div>
+      <div class="ann ann-r">rgb(254,1,3) hardcoded — siempre rojo</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:600;color:#1b1b1d;line-height:1.1">Accede a<br><em style="color:#fe0103;font-style:italic">TotalEnergies</em></div>
+      <div class="ann ann-b">var(--wl-color-primary) → adapta al partner</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.auth-title em</span> {
+  <span class="d">color: rgb(254, 1, 3);</span>
+  <span class="k">color</span>: <span class="v">var(--wl-color-primary)</span>;
+  <span class="k">font-style</span>: <span class="v">italic</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- C03 KICKER -->
+<div class="card" id="c03">
+  <div class="card-head">
+    <div class="card-title">Kicker "01 / LOGIN": peso 800→700 + letter-spacing correcto + color token</div>
+    <div class="badges"><span class="badge b-high">Alto</span><span class="badge lt-n">Nippy</span><span class="badge lt-p">partner</span><span class="card-num">C03</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:10px;font-weight:800;color:rgb(205,29,39);letter-spacing:1.8px;text-transform:uppercase">01 / LOGIN</div>
+      <div class="ann ann-r">fw:800 · letter-spacing:1.8px hardcoded</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:10px;font-weight:700;color:#fe0103;letter-spacing:0.14em;text-transform:uppercase">01 / LOGIN</div>
+      <div class="ann ann-g">fw:700 · ls:0.14em · var(--wl-color-primary)</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">font-weight</span><span class="sp-was">800</span><span class="sp-now">700</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">letter-spacing</span><span class="sp-was">1.8px hardcoded</span><span class="sp-now">0.14em</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">color</span><span class="sp-was">hardcoded</span><span class="sp-now">var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- C04 PARTNER NAME -->
+<div class="card" id="c04">
+  <div class="card-head">
+    <div class="card-title">Nombre del partner bajo el logo: fw 800→600</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-n">Nippy</span><span class="card-num">C04</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — fw:800</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;color:#1b1b1d">TotalEnergies</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — fw:600</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:600;color:#1b1b1d">TotalEnergies</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">font-weight</span><span class="sp-was">800</span><span class="sp-now">600</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">color</span><span class="sp-was">#102238 (legacy)</span><span class="sp-now">var(--nippy-ink) → #1b1b1d</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- C05 FIELDS -->
+<div class="card" id="c05">
+  <div class="card-head">
+    <div class="card-title">Campos de formulario: borde rojo → neutro, label fw 800→700, radius 24→12px</div>
+    <div class="badges"><span class="badge b-high">Alto</span><span class="badge lt-n">Nippy</span><span class="badge lt-p">partner</span><span class="card-num">C05</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="border:1px solid rgb(254,1,3);border-radius:24px;padding:10px 12px;margin-bottom:6px">
+        <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:800;color:rgb(213,24,4);letter-spacing:.9px;text-transform:uppercase;margin-bottom:3px">PAIS</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:13px;color:#1b1b1d">República Dominicana (+1)</div>
+      </div>
+      <div class="ann ann-r">borde rojo · fw:800 · radius:24px</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="border:1px solid #e8e8ea;border-radius:12px;padding:10px 12px;margin-bottom:6px">
+        <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:700;color:#fe0103;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:3px">PAÍS</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:13px;color:#1b1b1d">República Dominicana (+1)</div>
+      </div>
+      <div class="ann ann-g">--nippy-border · fw:700 · radius:12px</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">field border</span><span class="sp-was">1px solid rgb(254,1,3)</span><span class="sp-now">1px solid var(--nippy-border) → #e8e8ea</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">border-radius</span><span class="sp-was">24px</span><span class="sp-now">12px</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">label fw</span><span class="sp-was">800</span><span class="sp-now">700</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">label color</span><span class="sp-was">hardcoded</span><span class="sp-now">var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+      <div class="spec-row"><span class="sp-prop">label ls</span><span class="sp-was">0.9px</span><span class="sp-now">0.14em</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- C06 POWERED BY -->
+<div class="card" id="c06">
+  <div class="card-head">
+    <div class="card-title">"Powered by Nippy": color del partner → azul Nippy fijo</div>
+    <div class="badges"><span class="badge b-low">Bajo</span><span class="badge lt-n">Nippy</span><span class="card-num">C06</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — "Nippy" en rojo TotalEnergies</div>
+      <div style="font-family:'Figtree',sans-serif;text-align:center">
+        <span style="font-size:8px;font-weight:600;color:rgb(182,49,61);text-transform:uppercase;letter-spacing:.1em">POWERED BY </span>
+        <span style="font-size:13px;font-weight:800;color:rgb(182,49,61);font-style:italic">Nippy</span>
+      </div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — "Nippy" siempre azul</div>
+      <div style="font-family:'Figtree',sans-serif;text-align:center">
+        <span style="font-size:8px;font-weight:600;color:#74747a;text-transform:uppercase;letter-spacing:.1em">POWERED BY </span>
+        <span style="font-size:13px;font-weight:700;color:#3880f5;font-style:italic">Nippy</span>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.auth-powered-by span</span>   { <span class="k">color</span>: <span class="v">var(--nippy-muted)</span>; }
+<span class="k">.auth-powered-by strong</span> { <span class="k">color</span>: <span class="v">var(--nippy-primary)</span>; <span class="c">/* #3880f5 — siempre */</span> }</div></div>
+  </div>
+</div>
+
+<!-- C07 LOGO PARTNER -->
+<div class="card" id="c07">
+  <div class="card-head">
+    <div class="card-title">Logo del partner: especificaciones de contenedor para consistencia visual entre partners</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="badge" style="background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px">Setup obligatorio</span><span class="card-num">C07</span></div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div style="padding:14px 16px 0;border-bottom:1px solid var(--border)">
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 13px;font-size:12px;color:#92400e;line-height:1.6;margin-bottom:14px">
+      <strong>Importante:</strong> el logo es un campo <strong>obligatorio</strong> que el partner configura al crear su ruleta. No es un fallback — es la identidad principal del flujo. El contenedor debe garantizar que todos los logos de todos los partners se vean igual de prolijos, sin importar la forma o proporciones del logo original.
+    </div>
+  </div>
+
+  <!-- PROBLEMA: logos distintos se ven inconsistentes -->
+  <div style="padding:14px 16px;border-bottom:1px solid var(--border)">
+    <div class="ba-label lbl-b" style="margin-bottom:12px"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Problema — sin contenedor estandarizado, cada logo se ve distinto</div>
+    <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+      <!-- logo cuadrado -->
+      <div style="text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 6px">
+          <div style="width:48px;height:48px;background:#fe0103;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:11px;color:white">TE</span>
+          </div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace">logo cuadrado<br>ocupa todo</div>
+      </div>
+      <!-- logo horizontal -->
+      <div style="text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 6px">
+          <div style="width:52px;height:20px;background:#ff441f"></div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace">logo horizontal<br>se aplana</div>
+      </div>
+      <!-- logo con fondo -->
+      <div style="text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 6px">
+          <div style="width:52px;height:52px;background:#1a1a2e;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:white">LOGO</span>
+          </div>
+        </div>
+        <div style="font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace">logo con fondo<br>oscuro choca</div>
+      </div>
+      <!-- logo roto -->
+      <div style="text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:#f5f5f5;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d1d1d6" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div style="font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace">error de carga<br>(mobile)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUCIÓN: spec del contenedor -->
+  <div style="padding:14px 16px">
+    <div class="ba-label lbl-a" style="margin-bottom:12px"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — contenedor estandarizado: todos los logos se ven igual</div>
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+
+      <!-- DIAGRAMA DEL CONTENEDOR -->
+      <div style="flex-shrink:0">
+        <div style="position:relative;width:160px;height:160px">
+          <!-- círculo exterior -->
+          <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed #e8e8ea"></div>
+          <!-- zona de seguridad -->
+          <div style="position:absolute;inset:8px;border-radius:50%;border:1px dashed #bfdbfe;background:rgba(56,128,245,.03)"></div>
+          <!-- área del logo -->
+          <div style="position:absolute;inset:18px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+            <span style="font-size:9px;font-family:'JetBrains Mono',monospace;color:#94a3b8;text-align:center;line-height:1.4">logo<br>object-fit<br>contain</span>
+          </div>
+          <!-- medidas -->
+          <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;font-family:'JetBrains Mono',monospace;color:#3880f5;white-space:nowrap">52 × 52px</div>
+          <div style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:9px;font-family:'JetBrains Mono',monospace;color:#bfdbfe;white-space:nowrap">padding: 6px</div>
+        </div>
+      </div>
+
+      <!-- EJEMPLOS DE LOGOS CORREGIDOS -->
+      <div>
+        <div style="font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">Resultado con el contenedor estandarizado</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <!-- TotalEnergies -->
+          <div style="text-align:center">
+            <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+              <div style="width:100%;height:100%;background:#fe0103;border-radius:2px;display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:white">TE</span>
+              </div>
+            </div>
+            <div style="font-size:9px;color:var(--muted);margin-top:5px">TotalEnergies</div>
+          </div>
+          <!-- Rappi -->
+          <div style="text-align:center">
+            <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+              <div style="width:100%;height:100%;background:#ff441f;border-radius:2px;display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:white">R</span>
+              </div>
+            </div>
+            <div style="font-size:9px;color:var(--muted);margin-top:5px">Rappi</div>
+          </div>
+          <!-- Nippy MX -->
+          <div style="text-align:center">
+            <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+              <div style="width:100%;height:100%;background:#124da7;border-radius:2px;display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'Figtree',sans-serif;font-weight:900;font-size:9px;color:white">NM</span>
+              </div>
+            </div>
+            <div style="font-size:9px;color:var(--muted);margin-top:5px">Nippy MX</div>
+          </div>
+          <!-- Error de carga -->
+          <div style="text-align:center">
+            <div style="width:52px;height:52px;border-radius:50%;background:white;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+              <div style="width:100%;height:100%;background:var(--wl-color-primary,#3880f5);border-radius:2px;display:flex;align-items:center;justify-content:center">
+                <span style="font-family:'Figtree',sans-serif;font-weight:700;font-size:11px;color:white">NM</span>
+              </div>
+            </div>
+            <div style="font-size:9px;color:var(--muted);margin-top:5px">Fallback<br>(carga fallida)</div>
+          </div>
+        </div>
+
+        <!-- SPEC DE LOGO PARA EL PARTNER -->
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 13px;font-size:12px;color:#166534;line-height:1.65">
+          <div style="font-weight:700;margin-bottom:6px">Spec para el partner al subir su logo:</div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#166534">
+            <span style="color:#4ade80">Formato</span><span>SVG o PNG con fondo transparente (preferido)</span>
+            <span style="color:#4ade80">Tamaño mínimo</span><span>200 × 200 px</span>
+            <span style="color:#4ade80">Relación de aspecto</span><span>Preferido 1:1 (cuadrado). Si es horizontal, se adapta con contain</span>
+            <span style="color:#4ade80">Fondo</span><span>Transparente. Si tiene fondo propio, se respeta dentro del contenedor blanco</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CÓDIGO -->
+    <div class="code" style="margin-top:14px"><div class="code-top"><span class="code-lang">CSS — contenedor estandarizado</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.auth-brand-mark-wrap</span> {
+  <span class="k">width</span>: <span class="v">52px</span>;
+  <span class="k">height</span>: <span class="v">52px</span>;
+  <span class="k">border-radius</span>: <span class="v">50%</span>;
+  <span class="k">background</span>: <span class="v">white</span>;
+  <span class="k">border</span>: <span class="v">1px solid var(--nippy-border)</span>;
+  <span class="k">box-shadow</span>: <span class="v">0 1px 4px rgba(0,0,0,0.06)</span>;
+  <span class="k">display</span>: <span class="v">flex</span>;
+  <span class="k">align-items</span>: <span class="v">center</span>;
+  <span class="k">justify-content</span>: <span class="v">center</span>;
+  <span class="k">padding</span>: <span class="v">6px</span>;           <span class="c">/* zona de seguridad interna */</span>
+  <span class="k">overflow</span>: <span class="v">hidden</span>;
+}
+<span class="k">.auth-brand-mark-wrap img</span> {
+  <span class="k">width</span>: <span class="v">100%</span>;
+  <span class="k">height</span>: <span class="v">100%</span>;
+  <span class="k">object-fit</span>: <span class="v">contain</span>;     <span class="c">/* no recorta, no deforma */</span>
+}
+
+<span class="c">/* Fallback solo si la imagen falla al cargar (error técnico) */</span>
+<span class="k">.auth-brand-fallback</span> {
+  <span class="k">width</span>: <span class="v">100%</span>; <span class="k">height</span>: <span class="v">100%</span>;
+  <span class="k">background</span>: <span class="v">var(--wl-color-primary)</span>;
+  <span class="k">color</span>: <span class="v">white</span>; <span class="k">font-weight</span>: <span class="v">700</span>; <span class="k">font-size</span>: <span class="v">14px</span>;
+  <span class="k">display</span>: <span class="v">flex</span>; <span class="k">align-items</span>: <span class="v">center</span>; <span class="k">justify-content</span>: <span class="v">center</span>;
+  <span class="k">border-radius</span>: <span class="v">50%</span>;
+}</div></div>
+
+    <div class="code" style="margin-top:8px"><div class="code-top"><span class="code-lang">HTML</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body">&lt;div class="auth-brand-mark-wrap"&gt;
+  &lt;img
+    src="<span class="v">{{ partner.logo_url }}</span>"
+    alt="<span class="v">{{ partner.name }}</span>"
+    onerror="<span class="v">this.style.display='none'; this.nextElementSibling.style.display='flex'</span>"
+  /&gt;
+  <span class="c">&lt;!-- Solo aparece si la imagen no carga — error técnico --&gt;</span>
+  &lt;div class="auth-brand-fallback" style="display:none"&gt;
+    <span class="v">{{ partner.name | slice:0:2 | upper }}</span>
+  &lt;/div&gt;
+&lt;/div&gt;</div></div>
+  </div>
+</div>
+
+<!-- COPY LOGIN -->
+<div class="card" id="c08">
+  <div class="card-head">
+    <div class="card-title">Copy: tildes faltantes en 3 lugares</div>
+    <div class="badges"><span class="badge b-copy">Copy</span><span class="card-num">C08</span></div>
+  </div>
+  <div style="padding:14px 16px">
+    <table class="copy-table">
+      <tr><td>Trust chip 1</td><td><span class="cross">"Verificacion segura"</span></td><td><span class="check">"Verificación segura"</span></td></tr>
+      <tr><td>Trust chip 3</td><td><span class="cross">"Acceso rapido"</span></td><td><span class="check">"Acceso rápido"</span></td></tr>
+      <tr><td>Hint</td><td><span class="cross">"un codigo por WhatsApp"</span></td><td><span class="check">"un código por WhatsApp"</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ OTP ═══ -->
+<div class="section-title">02 · Verificación OTP</div>
+
+<!-- C09 OTP H1 -->
+<div class="card" id="c09">
+  <div class="card-head">
+    <div class="card-title">H1 OTP: punto tipográfico dentro del &lt;em&gt; + color hardcoded</div>
+    <div class="badges"><span class="badge b-high">Alto</span><span class="badge lt-p">partner</span><span class="card-num">C09</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:22px;font-weight:600;color:#1b1b1d">Código <em style="color:#1b1b1d;font-style:italic">WhatsApp.</em></div>
+      <div class="ann ann-r">punto DENTRO del em · color sin token</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:22px;font-weight:600;color:#1b1b1d">Código <em style="color:#3880f5;font-style:italic">WhatsApp</em>.</div>
+      <div class="ann ann-g">punto FUERA del em · var(--wl-color-primary)</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">HTML + CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="d">&lt;h1&gt;Código &lt;em&gt;WhatsApp.&lt;/em&gt;&lt;/h1&gt;</span>
+&lt;h1&gt;Código &lt;em&gt;WhatsApp&lt;/em&gt;.&lt;/h1&gt;
+
+<span class="k">.otp-title em</span> { <span class="k">color</span>: <span class="v">var(--wl-color-primary)</span>; }</div></div>
+  </div>
+</div>
+
+<!-- C10 OTP INPUTS -->
+<div class="card" id="c10">
+  <div class="card-head">
+    <div class="card-title">Inputs OTP: borde azul Nippy hardcoded → neutro en reposo, partner en activo</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-n">Nippy</span><span class="badge lt-p">partner</span><span class="card-num">C10</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — borde azul Nippy, número navy</div>
+      <div style="display:flex;gap:5px">
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">6</div>
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">4</div>
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">0</div>
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">5</div>
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">7</div>
+        <div style="flex:1;border:1.5px solid rgba(26,110,255,.4);border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#1b1b1d">7</div>
+      </div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — borde neutro, activo/número del partner</div>
+      <div style="display:flex;gap:5px">
+        <div style="flex:1;border:1px solid #e8e8ea;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5">6</div>
+        <div style="flex:1;border:1.5px solid #3880f5;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5;box-shadow:0 0 0 3px rgba(56,128,245,.12)">4</div>
+        <div style="flex:1;border:1px solid #e8e8ea;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5">0</div>
+        <div style="flex:1;border:1px solid #e8e8ea;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5">5</div>
+        <div style="flex:1;border:1px solid #e8e8ea;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5">7</div>
+        <div style="flex:1;border:1px solid #e8e8ea;border-radius:10px;padding:8px 0;text-align:center;font-family:'Figtree',sans-serif;font-size:16px;font-weight:700;color:#3880f5">7</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">borde reposo</span><span class="sp-was">rgba(26,110,255,.4)</span><span class="sp-now">1px solid var(--nippy-border)</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">borde activo</span><span class="sp-was">—</span><span class="sp-now">1px solid var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+      <div class="spec-row"><span class="sp-prop">color número</span><span class="sp-was">#1b1b1d</span><span class="sp-now">var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- C11 COPY OTP -->
+<div class="card" id="c11">
+  <div class="card-head">
+    <div class="card-title">Copy OTP: tildes faltantes en 4 textos</div>
+    <div class="badges"><span class="badge b-copy">Copy</span><span class="card-num">C11</span></div>
+  </div>
+  <div style="padding:14px 16px">
+    <table class="copy-table">
+      <tr><td>H1</td><td><span class="cross">"Codigo WhatsApp."</span></td><td><span class="check">"Código WhatsApp."</span></td></tr>
+      <tr><td>Subtítulo</td><td><span class="cross">"6 digitos enviados"</span></td><td><span class="check">"6 dígitos enviados"</span></td></tr>
+      <tr><td>Link 1</td><td><span class="cross">"Reenviar codigo"</span></td><td><span class="check">"Reenviar código"</span></td></tr>
+      <tr><td>Link 2</td><td><span class="cross">"Cambiar numero"</span></td><td><span class="check">"Cambiar número"</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ ONBOARDING ═══ -->
+<div class="section-title">03 · Modal onboarding</div>
+
+<!-- C12 COPY ONBOARDING -->
+<div class="card" id="c12">
+  <div class="card-head">
+    <div class="card-title">Copy del modal: 6 tildes faltantes</div>
+    <div class="badges"><span class="badge b-copy">Copy</span><span class="card-num">C12</span></div>
+  </div>
+  <div style="padding:14px 16px">
+    <table class="copy-table">
+      <tr><td>Título H1</td><td><span class="cross">"Completa tu informacion"</span></td><td><span class="check">"Completa tu información"</span></td></tr>
+      <tr><td>Btn volver</td><td><span class="cross">"Atras"</span></td><td><span class="check">"Atrás"</span></td></tr>
+      <tr><td>Select país</td><td><span class="cross">"Selecciona pais"</span></td><td><span class="check">"Selecciona país"</span></td></tr>
+      <tr><td>Hint</td><td><span class="cross">"un codigo por WhatsApp"</span></td><td><span class="check">"un código por WhatsApp"</span></td></tr>
+      <tr><td>Perfil listo</td><td><span class="cross">"ya esta completo"</span></td><td><span class="check">"ya está completo"</span></td></tr>
+      <tr><td>Datos</td><td><span class="cross">"la informacion necesaria"</span></td><td><span class="check">"la información necesaria"</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- C13 BOTONES MODAL -->
+<div class="card" id="c13">
+  <div class="card-head">
+    <div class="card-title">Botones modales (Continuar, Guardar, Aceptar, Finalizar): navy → partner</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-p">partner</span><span class="card-num">C13</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — navy fijo en todos los partners</div>
+      <button style="background:#1b1b1d;color:white;border:none;border-radius:999px;padding:12px 20px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:700;width:100%">Continuar</button>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — color del partner</div>
+      <button style="background:#fe0103;color:white;border:none;border-radius:12px;padding:12px 20px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;width:100%">Continuar</button>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS — aplica a todos los botones primarios de modales</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.modal-btn-primary</span> {
+  <span class="d">background: #1b1b1d;  border-radius: 999px;  font-weight: 700;</span>
+  <span class="k">background</span>: <span class="v">var(--wl-color-primary)</span>;
+  <span class="k">border-radius</span>: <span class="v">12px</span>;
+  <span class="k">font-weight</span>: <span class="v">600</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- C14 BADGE OBLIGATORIO -->
+<div class="card" id="c14">
+  <div class="card-head">
+    <div class="card-title">Badge "OBLIGATORIO": amber neutro fijo — nunca el accent del partner</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="card-num">C14</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — usa accent del partner (en TotalEnergies = verde)</div>
+      <span style="display:inline-block;background:#76ce61;color:#14532d;font-family:'Figtree',sans-serif;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.08em;text-transform:uppercase">OBLIGATORIO</span>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — amber neutro siempre</div>
+      <span style="display:inline-block;background:#fef3c7;color:#92400e;font-family:'Figtree',sans-serif;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.08em;text-transform:uppercase">OBLIGATORIO</span>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.field-badge-required</span> {
+  <span class="k">background</span>: <span class="v">#fef3c7</span>;  <span class="c">/* neutro fijo — no usa token del partner */</span>
+  <span class="k">color</span>: <span class="v">#92400e</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- ═══ RULETA ═══ -->
+<div class="section-title">04 · Ruleta</div>
+
+<!-- C15 ÍCONOS RULETA -->
+<div class="card" id="c15">
+  <div class="card-head">
+    <div class="card-title">Íconos de sectores: emojis/ilustraciones multicolor → SVG Lucide, color del partner</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="badge lt-p">partner</span><span class="card-num">C15</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — emojis fijos, no adaptan al partner</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;font-size:20px">🎯</div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;font-size:20px">🎉</div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;font-size:20px">🎁</div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center;font-size:20px">⭐</div>
+      </div>
+      <div class="ann ann-r">emojis multicolor — viola regla brandbook</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — SVG Lucide, stroke del partner</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3880f5" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3880f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3880f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div style="width:44px;height:44px;background:white;border-radius:50%;border:1px solid #e8e8ea;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3880f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+      </div>
+      <div class="ann ann-b">SVG Lucide · stroke="var(--wl-color-primary)" · sw:1.3</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">SVG — regla de uso</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="c">&lt;!-- Sector CLARO: stroke en color del partner --&gt;</span>
+&lt;g transform="translate(X, Y)"&gt;
+  &lt;circle cx="0" cy="0" r="12" fill="white"/&gt;
+  &lt;g stroke="<span class="v">var(--wl-color-primary)</span>" stroke-width="<span class="v">1.3</span>"
+     fill="none" stroke-linecap="round" stroke-linejoin="round"&gt;
+    &lt;!-- paths del ícono de lucide.dev --&gt;
+  &lt;/g&gt;
+&lt;/g&gt;
+
+<span class="c">&lt;!-- Sector NAVY (oscuro): círculo blanco + stroke del partner igual --&gt;</span>
+<span class="c">&lt;!-- el fondo blanco del círculo provee el contraste --&gt;</span></div></div>
+  </div>
+</div>
+
+<!-- C16 FONDO RULETA -->
+<div class="card" id="c16">
+  <div class="card-head">
+    <div class="card-title">Fondo pantalla ruleta: gris custom → off-white Nippy</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-n">Nippy</span><span class="card-num">C16</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="width:100%;height:60px;background:linear-gradient(160deg,#c8d4e0,#dce6ef,#cfd9e4);border-radius:8px;border:1px solid #e8e8ea"></div>
+      <div class="ann ann-r">gris-azulado custom — no es token Nippy</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="width:100%;height:60px;background:#f5f5f5;border-radius:8px;border:1px solid #e8e8ea"></div>
+      <div class="ann ann-g">var(--nippy-off-white) → #f5f5f5</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.roulette-screen</span> { <span class="k">background</span>: <span class="v">var(--nippy-off-white)</span>; <span class="c">/* #f5f5f5 */</span> }</div></div>
+  </div>
+</div>
+
+<!-- C17 BTN GIRAR -->
+<div class="card" id="c17">
+  <div class="card-head">
+    <div class="card-title">Botón "Aceptar y girar": navy hardcoded → color del partner</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-p">partner</span><span class="card-num">C17</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — navy fijo</div>
+      <button style="width:100%;background:#1b1b1d;color:white;border:none;border-radius:999px;padding:13px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600">Aceptar y girar</button>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — color del partner</div>
+      <button style="width:100%;background:#fe0103;color:white;border:none;border-radius:12px;padding:13px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600">Aceptar y girar</button>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.btn-spin</span> {
+  <span class="d">background: #1b1b1d;  border-radius: 999px;</span>
+  <span class="k">background</span>: <span class="v">var(--wl-color-primary)</span>;
+  <span class="k">border-radius</span>: <span class="v">12px</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- ═══ T&C + RESULTADO ═══ -->
+<div class="section-title">05 · T&amp;C + Resultado</div>
+
+<!-- C18 TYC -->
+<div class="card" id="c18">
+  <div class="card-head">
+    <div class="card-title">T&C: URL en campo de texto no clicable → link real con ícono</div>
+    <div class="badges"><span class="badge b-med">Medio</span><span class="badge lt-p">partner</span><span class="card-num">C18</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — input no clicable</div>
+      <input type="text" value="nippy.la/terminosycondiciones" readonly style="width:100%;border:1px solid #e8e8ea;border-radius:8px;padding:10px 12px;font-family:'Figtree',sans-serif;font-size:12px;color:#74747a;background:#f5f5f5;cursor:default">
+      <div class="ann ann-r">usuario no puede leer los términos</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — link clicable</div>
+      <div style="display:flex;align-items:center;gap:6px;background:#f5f5f5;border:1px solid #e8e8ea;border-radius:8px;padding:10px 12px;color:#3880f5;font-family:'Figtree',sans-serif;font-size:12px;text-decoration:underline;cursor:pointer">
+        nippy.la/terminosycondiciones
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C19 ÍCONO RESULTADO -->
+<div class="card" id="c19">
+  <div class="card-head">
+    <div class="card-title">Ícono de resultado: emoji 🎁 → SVG Lucide "gift", color accent del partner</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="badge lt-p">partner</span><span class="card-num">C19</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual</div>
+      <div style="width:64px;height:64px;background:#fef9e7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px">🎁</div>
+      <div class="ann ann-r">emoji — viola brandbook Nippy</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo</div>
+      <div style="width:64px;height:64px;background:rgba(56,128,245,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#3880f5">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      </div>
+      <div class="ann ann-b">SVG Lucide gift · color: var(--wl-color-accent)</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">CSS + SVG</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="k">.result-icon-wrap</span> {
+  <span class="k">color</span>: <span class="v">var(--wl-color-accent)</span>;  <span class="c">/* accent del partner */</span>
+  <span class="k">background</span>: <span class="v">rgba(var(--wl-color-primary-rgb), 0.08)</span>;
+  <span class="k">width</span>: <span class="v">64px</span>; <span class="k">height</span>: <span class="v">64px</span>; <span class="k">border-radius</span>: <span class="v">50%</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- C20 PUNTOS -->
+<div class="card" id="c20">
+  <div class="card-head">
+    <div class="card-title">Número de puntos ganados: font-weight 700 → 300 (escala Display del brandbook)</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="badge lt-n">Nippy</span><span class="card-num">C20</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — fw:700</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:44px;font-weight:700;color:#1b1b1d;letter-spacing:-.02em;line-height:1">200</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:14px;color:#74747a">puntos</div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — fw:300 (Display Nippy)</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:56px;font-weight:300;color:#1b1b1d;letter-spacing:-.025em;line-height:1">200</div>
+      <div style="font-family:'Figtree',sans-serif;font-size:15px;font-weight:400;color:#74747a">puntos ganados</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="code"><div class="code-top"><span class="code-lang">HTML + CSS</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="d">&lt;h2&gt;¡Ganaste 200 puntos!&lt;/h2&gt;</span>
+&lt;div class="result-kpi"&gt;
+  &lt;span class="result-kpi-num"&gt;200&lt;/span&gt;
+  &lt;span class="result-kpi-unit"&gt;puntos ganados&lt;/span&gt;
+&lt;/div&gt;
+
+<span class="k">.result-kpi-num</span> {
+  <span class="k">font-size</span>: <span class="v">56px</span>;
+  <span class="k">font-weight</span>: <span class="v">300</span>;          <span class="c">/* brandbook: Display weight */</span>
+  <span class="k">letter-spacing</span>: <span class="v">-0.025em</span>;
+  <span class="k">line-height</span>: <span class="v">1.1</span>;
+  <span class="k">color</span>: <span class="v">var(--nippy-ink)</span>;
+  <span class="k">display</span>: <span class="v">block</span>;
+}
+<span class="k">.result-kpi-unit</span> { <span class="k">font-size</span>: <span class="v">16px</span>; <span class="k">font-weight</span>: <span class="v">400</span>; <span class="k">color</span>: <span class="v">var(--nippy-muted)</span>; }</div></div>
+  </div>
+</div>
+
+<!-- ═══ ERROR + SISTEMA ═══ -->
+<div class="section-title">06 · Error state + Sistema</div>
+
+<!-- C21 EMPTY STATE -->
+<div class="card" id="c21">
+  <div class="card-head">
+    <div class="card-title">Empty state "Flow no disponible": agregar ícono + copy útil + botón del partner</div>
+    <div class="badges"><span class="badge b-high">Alto</span><span class="badge lt-p">partner</span><span class="card-num">C21</span></div>
+  </div>
+  <div class="ba">
+    <div class="ba-side ba-left">
+      <div class="ba-label lbl-b"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#dc2626"/></svg>Actual — sin ícono, sin guía</div>
+      <div style="background:white;border-radius:12px;padding:18px 16px;border:1px solid #e8e8ea;text-align:center">
+        <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:#dc2626;margin-bottom:4px">Flow no disponible</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:12px;color:#74747a">Ruleta no encontrada</div>
+      </div>
+    </div>
+    <div class="ba-side">
+      <div class="ba-label lbl-a"><svg width="7" height="7" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Objetivo — ícono + copy + CTA</div>
+      <div style="background:white;border-radius:12px;padding:18px 16px;border:1px solid #e8e8ea;text-align:center">
+        <div style="color:#3880f5;margin-bottom:8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" style="margin:0 auto;display:block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;color:#1b1b1d;margin-bottom:5px">Flow no disponible</div>
+        <div style="font-family:'Figtree',sans-serif;font-size:11px;color:#74747a;margin-bottom:12px;line-height:1.5">Contactá a tu empresa para obtener uno nuevo.</div>
+        <a style="background:#3880f5;color:white;border-radius:8px;padding:7px 16px;font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;text-decoration:none;display:inline-block">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C22 COLORES LEGACY -->
+<div class="card" id="c22">
+  <div class="card-head">
+    <div class="card-title">Colores hardcoded legacy: migrar a tokens del sistema</div>
+    <div class="badges"><span class="badge b-crit">Crítico</span><span class="card-num">C22</span></div>
+  </div>
+  <div style="padding:14px 16px">
+    <div class="specs">
+      <div class="spec-row"><span class="sp-prop">Azul viejo</span><span class="sp-was">#1A6EFF / #124da7</span><span class="sp-now">var(--wl-color-primary)</span><span class="sp-src"><span class="lt-partner">partner</span></span></div>
+      <div class="spec-row"><span class="sp-prop">Navy legacy</span><span class="sp-was">#102238</span><span class="sp-now">var(--nippy-ink) → #1b1b1d</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">Muted legacy</span><span class="sp-was">#63758f / #344860</span><span class="sp-now">var(--nippy-muted) → #74747a</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">Border legacy</span><span class="sp-was">rgba(26,61,107,.15)</span><span class="sp-now">var(--nippy-border) → #e8e8ea</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+      <div class="spec-row"><span class="sp-prop">Fondo legacy</span><span class="sp-was">#f2f5f9</span><span class="sp-now">var(--nippy-off-white) → #f5f5f5</span><span class="sp-src"><span class="lt-nippy">Nippy</span></span></div>
+    </div>
+    <div class="code"><div class="code-top"><span class="code-lang">CSS — :root a pegar en Club Nippy</span><button class="cpbtn" onclick="cp(this)">Copiar</button></div>
+<div class="code-body"><span class="c">/* Tokens Nippy — fijos, brandbook v2.0 */</span>
+<span class="k">:root</span> {
+  <span class="k">--nippy-ink</span>:       <span class="v">#1b1b1d</span>;
+  <span class="k">--nippy-off-white</span>: <span class="v">#f5f5f5</span>;
+  <span class="k">--nippy-muted</span>:     <span class="v">#74747a</span>;
+  <span class="k">--nippy-border</span>:    <span class="v">#e8e8ea</span>;
+  <span class="k">--nippy-primary</span>:   <span class="v">#3880f5</span>;  <span class="c">/* solo "Powered by Nippy" */</span>
+}
+
+<span class="c">/* Tokens partner — inyectados por backend según el partner */</span>
+<span class="c">/* Ejemplo TotalEnergies: */</span>
+<span class="k">:root</span> {
+  <span class="k">--wl-color-primary</span>:     <span class="p">#fe0103</span>;
+  <span class="k">--wl-color-secondary</span>:   <span class="p">#0086f5</span>;
+  <span class="k">--wl-color-accent</span>:      <span class="p">#76ce61</span>;
+  <span class="k">--wl-color-primary-rgb</span>: <span class="p">254, 1, 3</span>;
+}</div></div>
+  </div>
+</div>
+
+<!-- ═══ CHECKLIST ═══ -->
+<div class="section-title">Checklist — tildar al implementar</div>
+<table class="chk">
+  <thead><tr><th style="width:30px"></th><th>Ref</th><th>Cambio</th><th>Pantalla</th><th>Impacto</th></tr></thead>
+  <tbody>
+    <tr><td><input type="checkbox"></td><td class="tid">C22</td><td style="font-weight:500">Tokens legacy: migrar a vars del sistema</td><td style="font-size:11px;color:var(--muted)">Global</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C01</td><td style="font-weight:500">Botón CTA: gradiente → var(--wl-color-primary)</td><td style="font-size:11px;color:var(--muted)">Login + OTP</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C15</td><td style="font-weight:500">Íconos ruleta: emojis → SVG Lucide sw:1.3</td><td style="font-size:11px;color:var(--muted)">Ruleta</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C19</td><td style="font-weight:500">Ícono resultado: emoji → SVG Lucide gift</td><td style="font-size:11px;color:var(--muted)">Resultado</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C20</td><td style="font-weight:500">Puntos: fw:700 → fw:300 (Display Nippy)</td><td style="font-size:11px;color:var(--muted)">Resultado</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C07</td><td style="font-weight:500">Logo partner: contenedor 52px estandarizado (object-fit:contain, padding:6px, fondo blanco) + fallback iniciales si falla la carga</td><td style="font-size:11px;color:var(--muted)">Login (desktop + mobile)</td><td><span class="badge b-crit">Crítico</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C02</td><td style="font-weight:500">H1 &lt;em&gt;: color hardcoded → var(--wl-color-primary)</td><td style="font-size:11px;color:var(--muted)">Login</td><td><span class="badge b-high">Alto</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C03</td><td style="font-weight:500">Kicker: fw:800→700, ls:0.14em, color → partner</td><td style="font-size:11px;color:var(--muted)">Login + OTP</td><td><span class="badge b-high">Alto</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C05</td><td style="font-weight:500">Fields: border→Nippy, label color→partner, radius:12</td><td style="font-size:11px;color:var(--muted)">Login</td><td><span class="badge b-high">Alto</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C09</td><td style="font-weight:500">OTP H1: punto fuera del em + color → partner</td><td style="font-size:11px;color:var(--muted)">OTP</td><td><span class="badge b-high">Alto</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C21</td><td style="font-weight:500">Empty state: ícono + copy + CTA del partner</td><td style="font-size:11px;color:var(--muted)">Error state</td><td><span class="badge b-high">Alto</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C04</td><td style="font-weight:500">Partner name: fw:800→600</td><td style="font-size:11px;color:var(--muted)">Login</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C10</td><td style="font-weight:500">OTP inputs: borde reposo→Nippy, activo→partner</td><td style="font-size:11px;color:var(--muted)">OTP</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C13</td><td style="font-weight:500">Botones modales: navy → var(--wl-color-primary)</td><td style="font-size:11px;color:var(--muted)">Modales</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C14</td><td style="font-weight:500">Badge OBLIGATORIO: amber neutro fijo</td><td style="font-size:11px;color:var(--muted)">Onboarding</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C16</td><td style="font-weight:500">Fondo ruleta → var(--nippy-off-white)</td><td style="font-size:11px;color:var(--muted)">Ruleta</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C17</td><td style="font-weight:500">Btn "Aceptar y girar": navy → partner</td><td style="font-size:11px;color:var(--muted)">Ruleta</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C18</td><td style="font-weight:500">T&C: input texto → link con ícono</td><td style="font-size:11px;color:var(--muted)">T&C</td><td><span class="badge b-med">Medio</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C06</td><td style="font-weight:500">"Powered by Nippy": siempre #3880f5</td><td style="font-size:11px;color:var(--muted)">Login + OTP</td><td><span class="badge b-low">Bajo</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C08</td><td style="font-weight:500">Login: tildes en "Verificación", "rápido", "código"</td><td style="font-size:11px;color:var(--muted)">Login</td><td><span class="badge b-copy">Copy</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C11</td><td style="font-weight:500">OTP: tildes en "Código", "dígitos", "número"</td><td style="font-size:11px;color:var(--muted)">OTP</td><td><span class="badge b-copy">Copy</span></td></tr>
+    <tr><td><input type="checkbox"></td><td class="tid">C12</td><td style="font-weight:500">Onboarding: 6 tildes faltantes</td><td style="font-size:11px;color:var(--muted)">Onboarding</td><td><span class="badge b-copy">Copy</span></td></tr>
+  </tbody>
+</table>
+
+</div><!-- /page -->
+
+<script>
+function cp(btn) {
+  const pre = btn.closest('.code').querySelector('.code-body');
+  navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+    btn.textContent = '✓'; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
